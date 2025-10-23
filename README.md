@@ -63,4 +63,6 @@ Findings:
 
 See code and results in [Voltage harmonics estimation.ipynb](Voltage%20harmonics%20estimation.ipynb) notebook.
 
-![Grid_harmonics_analysis](Grid_harmonics_analysis.png)
+See table [Grid_harmonics_2025-10-08.csv](Grid_harmonics_2025-10-08.csv) for detailed harmonic analysis.
+
+![Grid_harmonics_decomp_2025-10-08](Grid_harmonics_decomp_2025-10-08.png)
