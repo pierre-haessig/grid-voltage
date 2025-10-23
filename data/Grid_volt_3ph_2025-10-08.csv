@@ -1,3 +1,5 @@
+Three-phase voltage record (2025-10-08)
+Decimated record (n_decim = 1000, f_decim = 100.0 kHz)
 t_sec,V1,V2,V3
 -0.02500,-21.02044,11.22374,9.44909
 -0.02499,-21.01226,11.17632,9.52264
