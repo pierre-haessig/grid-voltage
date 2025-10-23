@@ -11,6 +11,15 @@ import matplotlib.pyplot as plt
 channels = [1,2,3]
 title = 'Three-phase voltage record (2025-10-08)'
 fname_template = 'raw data/SDS1204X_HD_CSV_C/SDS1204X_HD_CSV_C{:d}_2025-10-08.csv'
+
+channels = [1]
+title = 'Grid voltage record (2025-10-20)'
+fname_template = 'raw data/SDS1204X_HD_CSV_C{:d}_2025-10-20.csv'
+
+# Where to save plot and decimated CSV file
+out_fname = 'Grid_volt_3ph_2025-10-08'
+out_fname = 'Grid_volt_2025-10-20'
+
 ch_label_template = 'V{:d}'
 unit = 'V'
 
@@ -19,8 +28,7 @@ f_in = 100e6 # 100 Mhz
 n_decim = 1000 # 100 MHz → 100 kHz
 f_decim = f_in/n_decim
 
-# Where to save plot and decimated CSV file
-out_fname = 'Grid_volt_3ph_2025-10-08'
+
 
 # Read each channel file, and decimate
 ch_values = []
@@ -32,7 +40,8 @@ for i in channels:
     ch_values.append(ch_decim)
 
 # Decimated time vector:
-t_decim = np.arange(len(ch_decim))/f_decim + df.Second[0];
+# Note: 3 options to define time offset: 0 offset, -25 ms offset (i.e. centered at 0) or reuse the original data record offset
+t_decim = np.arange(len(ch_decim))/f_decim -25e-3 #+ df.Second[0]
 
 # Plot decimated record
 print('Plot of decimated record')

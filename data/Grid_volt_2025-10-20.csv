@@ -1,3 +1,5 @@
+Grid voltage record (2025-10-20)
+Decimated record (n_decim = 1000, f_decim = 100.0 kHz)
 t_sec,V1
 -0.02500,3.11724
 -0.02499,3.06889
