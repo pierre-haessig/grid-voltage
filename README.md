@@ -11,12 +11,7 @@ The code and the data is openly available under a [CC-BY 4.0](https://creativeco
 
 ## Grid voltage records
 
-Records of actual grid voltage at [CentraleSupélec, Rennes campus](https://www.centralesupelec.fr/campus/rennes), as seen through a 12 V tranformer.
-
-List of records:
-
-- 8 October 2025: three-phase record
-- 20 October 2025: only one phase (to see the change in harmonic content)
+Records of actual grid voltage at [CentraleSupélec, Rennes campus](https://www.centralesupelec.fr/campus/rennes), as seen through a 12 V transformer.
 
 Files available in [data](data) folder as CSV.
 
@@ -41,28 +36,44 @@ t_sec,V1,V2,V3
 - directly connected to a Siglent 200 MHz oscilloscope → acquisition at 100 Msamples/s
 - recorded for 50 ms (i.e. 2.5 electric periods)
 
-### Record preprocessing
+### Record preprocessing: decimation
 
 Raw 100 Hz data is decimated (downsampled) down to 100 kHz . In particular, this removes the high frequency noise due to the antialiasing low pass filter used before decimation.
 
 See notebook [Scope data preprocess.ipynb](Scope%20data%20preprocess.ipynb) for data preprocessing code logic. Final version of the preprocessing code is in the [scope_data_preprocess.py](scope_data_preprocess.py) script variant.
 
+To avoid overload this repo with the 160 MB/channel CSV files of the raw record, only the decimated data is version controlled. Still, full resolution 100 MHz raw data is available upon request.
+
+### List of records
+
+List of records:
+
+- 8 October 2025: three-phase record
+- 20 October 2025: only one phase
+
+Notice that the harmonic content is slightly different
+
 ![Three-phase grid voltage record from 2025-10-08](Grid_volt_3ph_2025-10-08.png)
 
-To avoid overload this repo with the 160 MB/channel CSV files of the raw record, only the decimated data is version controlled. Still, full resolution 100 MHz raw data is available upon request.
+![Grid_volt_2025-10-20](Grid_volt_2025-10-20.png)
 
 ## Harmonics analysis
 
 A least square fitting method (i.e. no FFT) is used to estimate the harmonic content. 
 
-Findings:
+Findings (for both records):
 
-- dominant harmonic ranks are 5 (2.7%) and 5 (1.6%)
-- then comes rank 3 (0.65%)
+- dominant harmonic ranks are 5 and 7
+  - these harmonics are always close to out of phase (ϕ = -180 ± 35 °), thus giving a flattened top to the phase-to-neutral wave
+
+- then comes rank 3
 - all others (2, 9, 11, 13...) are below 0.22%
 
 See code and results in [Voltage harmonics estimation.ipynb](Voltage%20harmonics%20estimation.ipynb) notebook.
 
-See table [Grid_harmonics_2025-10-08.csv](Grid_harmonics_2025-10-08.csv) for detailed harmonic analysis.
+See tables for detailed harmonic analysis:
 
-![Grid_harmonics_decomp_2025-10-08](Grid_harmonics_decomp_2025-10-08.png)
+- 8 October 2025: [Grid_harmonics_2025-10-08.csv](Grid_harmonics_2025-10-08.csv)
+- 20 October 2025:  [Grid_harmonics_2025-10-20.csv](Grid_harmonics_2025-10-20.csv) 
+
+![Grid_harmonics_decomp_2025-10-08](Grid_harmonics_2025-10-08_V1.png)
