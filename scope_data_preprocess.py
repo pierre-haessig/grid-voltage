@@ -13,12 +13,12 @@ title = 'Three-phase voltage record (2025-10-08)'
 fname_template = 'raw data/SDS1204X_HD_CSV_C/SDS1204X_HD_CSV_C{:d}_2025-10-08.csv'
 
 channels = [1]
-title = 'Grid voltage record (2025-10-20)'
-fname_template = 'raw data/SDS1204X_HD_CSV_C{:d}_2025-10-20.csv'
+title = 'Grid voltage record (2025-12-02)'
+fname_template = 'raw data/SDS1204X_HD_CSV_C{:d}_2025-12-02.csv'
 
 # Where to save plot and decimated CSV file
 out_fname = 'Grid_volt_3ph_2025-10-08'
-out_fname = 'Grid_volt_2025-10-20'
+out_fname = 'Grid_volt_2025-12-02'
 
 ch_label_template = 'V{:d}'
 unit = 'V'
